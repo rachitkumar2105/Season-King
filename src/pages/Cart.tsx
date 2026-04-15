@@ -29,40 +29,47 @@ const Cart = () => {
 
         <div className="space-y-4">
           {items.map((item) => (
-            <div key={item.product.id} className="bg-card rounded-lg p-4 shadow-card flex items-center gap-4">
-              <img
-                src={item.product.image}
-                alt={item.product.name}
-                className="w-20 h-20 rounded-lg object-cover"
-                loading="lazy"
-                width={80}
-                height={80}
-              />
-              <div className="flex-1">
-                <h3 className="font-serif font-bold text-card-foreground">{item.product.name}</h3>
-                <p className="text-sm text-muted-foreground">{item.product.category} · ₹{item.product.pricePerKg.toLocaleString("en-IN")}/kg</p>
+            <div key={item.product.id} className="bg-card rounded-lg p-4 shadow-card flex flex-col sm:flex-row items-center gap-4">
+              <div className="flex items-center w-full sm:w-auto gap-4">
+                <img
+                  src={item.product.image}
+                  alt={item.product.name}
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg object-cover"
+                  loading="lazy"
+                  width={80}
+                  height={80}
+                />
+                <div className="flex-1">
+                  <h3 className="font-serif font-bold text-card-foreground text-sm sm:text-base">{item.product.name}</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{item.product.category} · ₹{item.product.pricePerKg}/kg</p>
+                </div>
               </div>
-              <div className="flex items-center border border-border rounded-lg">
-                <button
-                  onClick={() => updateQuantity(item.product.id, item.quantity - (item.product.minOrder < 1 ? 0.5 : 1))}
-                  className="px-3 py-1 hover:bg-muted text-sm"
-                >
-                  −
-                </button>
-                <span className="px-3 text-sm font-medium">{item.quantity} kg</span>
-                <button
-                  onClick={() => updateQuantity(item.product.id, item.quantity + (item.product.minOrder < 1 ? 0.5 : 1))}
-                  className="px-3 py-1 hover:bg-muted text-sm"
-                >
-                  +
-                </button>
+              
+              <div className="flex items-center justify-between w-full sm:w-auto gap-4 mt-2 sm:mt-0">
+                <div className="flex items-center border border-border rounded-lg">
+                  <button
+                    onClick={() => updateQuantity(item.product.id, item.quantity - (item.product.minOrder < 1 ? 0.5 : 1))}
+                    className="px-3 py-2 hover:bg-muted text-lg font-bold"
+                  >
+                    −
+                  </button>
+                  <span className="px-3 text-sm font-medium min-w-[3rem] text-center">{item.quantity} kg</span>
+                  <button
+                    onClick={() => updateQuantity(item.product.id, item.quantity + (item.product.minOrder < 1 ? 0.5 : 1))}
+                    className="px-3 py-2 hover:bg-muted text-lg font-bold"
+                  >
+                    +
+                  </button>
+                </div>
+                <div className="flex items-center gap-4">
+                  <span className="font-serif font-bold text-foreground sm:min-w-[5rem] text-right">
+                    ₹{(item.product.pricePerKg * item.quantity).toLocaleString("en-IN")}
+                  </span>
+                  <button onClick={() => removeFromCart(item.product.id)} className="p-2 text-destructive hover:bg-destructive/10 rounded-full transition-colors">
+                    <Trash2 size={20} />
+                  </button>
+                </div>
               </div>
-              <span className="font-serif font-bold text-foreground min-w-[5rem] text-right">
-                ₹{(item.product.pricePerKg * item.quantity).toLocaleString("en-IN")}
-              </span>
-              <button onClick={() => removeFromCart(item.product.id)} className="text-destructive hover:text-destructive/80 transition-colors">
-                <Trash2 size={18} />
-              </button>
             </div>
           ))}
         </div>

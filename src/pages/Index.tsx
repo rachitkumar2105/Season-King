@@ -28,10 +28,10 @@ const Index = () => {
             <span className="text-secondary font-medium text-sm tracking-widest uppercase">
               A Day Starter Product
             </span>
-            <h1 className="font-serif text-5xl md:text-7xl font-bold text-primary-foreground mt-4 leading-tight">
+            <h1 className="font-serif text-4xl md:text-7xl font-bold text-primary-foreground mt-4 leading-tight">
               Premium Indian Tea, <span className="text-gradient-gold">Globally Delivered</span>
             </h1>
-            <p className="text-primary-foreground/80 text-lg mt-6 leading-relaxed max-w-lg">
+            <p className="text-primary-foreground/80 text-base md:text-lg mt-4 md:mt-6 leading-relaxed max-w-lg">
               Season King Enterprise brings you the finest teas from Darjeeling, Assam, and Nilgiri — handpicked, expertly processed, and delivered worldwide.
             </p>
             <div className="flex gap-4 mt-8">
